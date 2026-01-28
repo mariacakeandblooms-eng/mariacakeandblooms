@@ -1,0 +1,274 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>MariaCake Order</title>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+    <style>
+        /* 🌸 Global Styles */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #fff1f6, #fde2ea);
+            color: #6b2c44;
+            line-height: 1.6;
+        }
+
+        a { text-decoration: none; color: inherit; }
+
+        h1, h2, h3 {
+            color: #c94b7c;
+        }
+
+        /* 🌸 Header */
+        header {
+            text-align: center;
+            padding: 50px 20px 30px;
+        }
+
+        header h1 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 48px;
+            margin-bottom: 10px;
+            color: #c94b7c;
+        }
+
+        header p {
+            font-size: 16px;
+            color: #8a4b66;
+        }
+
+        /* 🌸 Gallery */
+        .gallery-container {
+            overflow: hidden;
+            padding: 20px 0;
+        }
+
+        .gallery {
+            display: flex;
+            gap: 20px;
+            animation: scroll 30s linear infinite;
+        }
+
+        .gallery img {
+            width: 280px;
+            height: 280px;
+            object-fit: cover;
+            border-radius: 20px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .gallery img:hover {
+            transform: scale(1.05);
+        }
+
+        @keyframes scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* 🌸 Form Container */
+        .form-container {
+            max-width: 850px;
+            margin: 50px auto;
+            background: #fff;
+            padding: 40px 50px;
+            border-radius: 25px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.08);
+        }
+
+        .form-container h3 {
+            margin-top: 30px;
+            font-size: 22px;
+            color: #c94b7c;
+            border-bottom: 2px solid #fde2ea;
+            display: inline-block;
+            padding-bottom: 5px;
+        }
+
+        label {
+            display: block;
+            margin-top: 20px;
+            font-weight: 600;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 14px 16px;
+            margin-top: 8px;
+            border-radius: 15px;
+            border: 1px solid #f1c6d6;
+            background: #fff7fa;
+            font-size: 15px;
+            transition: 0.3s ease;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #c94b7c;
+            background: #fff;
+        }
+
+        textarea {
+            resize: none;
+        }
+
+        button {
+            margin-top: 35px;
+            width: 100%;
+            padding: 18px;
+            border: none;
+            border-radius: 35px;
+            background: linear-gradient(135deg, #c94b7c, #f08bb4);
+            color: white;
+            font-size: 20px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 25px rgba(201,75,124,0.4);
+        }
+
+        /* 🌸 Footer */
+        footer {
+            text-align: center;
+            padding: 30px;
+            font-size: 14px;
+            color: #8a4b66;
+        }
+
+        /* 🌸 Responsive */
+        @media (max-width: 900px) {
+            .gallery img { width: 220px; height: 220px; }
+        }
+
+        @media (max-width: 600px) {
+            .form-container { padding: 30px 20px; }
+            .gallery img { width: 180px; height: 180px; }
+        }
+
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Maria Cake & Blooms 🧁💐</h1>
+    <p>باقة كب كيك على شكل أزهار مصنوعة بحب</p>
+</header>
+{% load static %}
+<!-- 🌸 Auto Scrolling Gallery -->
+<div class="gallery-container">
+    <div class="gallery">
+        <img src="{% static 'images/bq1.jpeg' %}" alt="Bouquet 1">
+        <img src="{% static 'images/bq2.jpeg' %}" alt="Bouquet 2">
+        <img src="{% static 'images/bq3.jpeg' %}" alt="Bouquet 3">
+        <img src="{% static 'images/bq4.jpeg' %}" alt="Bouquet 4">
+        <img src="{% static 'images/bq5.jpeg' %}" alt="Bouquet 5">
+        <img src="{% static 'images/bq6.jpeg' %}" alt="Bouquet 6">
+        <!-- Duplicate for smooth loop -->
+        <img src="{% static 'images/bq1.jpeg' %}" alt="Bouquet 1">
+        <img src="{% static 'images/bq2.jpeg' %}" alt="Bouquet 2">
+    </div>
+</div>
+
+<div class="form-container">
+    <form method="post">
+        {% csrf_token %}
+
+        <h3>Bouquet Details تفاصيل البوكيه</h3>
+
+        <label>Number of cupcake flowers</label>
+        <input type="number" name="number_of_flowers" min="1" required>
+
+        <label>Flower type</label>
+        <select name="flower_type" required>
+            <option value="">Select</option>
+            <option>Rose الوردة</option>
+            <option>Tulip التوليب</option>
+            <option>Daisy الأقحوان البري</option>
+            <option>Peony الفوانيا</option>
+            <option>Sunflower دوار الشمس</option>
+            <option>Chrysanthemum الأقحوان</option>
+            <option>Mixed Flowers خليط من الأزهار</option>
+        </select>
+
+        <label>Flower color لون الأزهار</label>
+        <input type="color" name="flower_colors">
+
+        <label>Cupcake flavor</label>
+        <select name="cupcake_flavor" required>
+            <option>Vanilla فانيليا</option>
+            <option>Chocolate شوكولاطة</option>
+        </select>
+
+        <label>Cupcake filling</label>
+        <select name="cupcake_filling" required>
+            <option>White Chocolate شوكولاطة بيضاء</option>
+            <option>Black Chocolate شوكولاطة سوداء</option>
+            <option>Vanilla Cream كريمة الفانيليا</option>
+            <option>Fruity فواكه</option>
+            <option>Caramel كراميل</option>
+            <option>Nutty شوكولاطة + مكسرات</option>
+            <option>No Filling دون حشو</option>
+        </select>
+
+        <label>Bouquet wrap color غلاف البوكيه</label>
+        <input type="color" name="bouquet_color">
+
+        <h3>Occasion</h3>
+
+        <label>Occasion المناسبة</label>
+        <select name="occasion" required>
+            <option>Birthday عيد ميلاد</option>
+            <option>Wedding عرس / خطوبة</option>
+            <option>Graduation تخرج</option>
+            <option>Other اخر</option>
+        </select>
+
+        <label>Event date تاريخ المناسبة</label>
+        <input type="date" name="event_date" required>
+
+        <label>Message on card الرسالة في البطاقة</label>
+        <textarea name="card_message" rows="3"></textarea>
+
+        <h3>Your information معلوماتك</h3>
+
+        <label>First name الاسم</label>
+        <input type="text" name="first_name" required>
+
+        <label>Family name اللقب</label>
+        <input type="text" name="family_name" required>
+
+        <label>Phone number رقم الهاتف</label>
+        <input type="tel" name="phone_number" required>
+
+        <label>Email البريد الإلكتروني</label>
+        <input type="email" name="email">
+
+        <label>Address العنوان</label>
+        <textarea name="address" rows="3" required></textarea>
+
+        <label>Special instructions / allergies تعليمات خاصة / حساسية</label>
+        <textarea name="special_instructions" rows="3"></textarea>
+
+        <button type="submit">Place My Order 💖 ارسل طلبك</button>
+    </form>
+</div>
+
+<footer>
+    © Maria Cake & Blooms  – Made with love & sugar 💕
+</footer>
+
+</body>
+</html>

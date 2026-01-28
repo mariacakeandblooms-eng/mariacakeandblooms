@@ -1,0 +1,92 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Order Success - MariaCake</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #fff1f6, #fde2ea);
+            margin: 0;
+            padding: 0;
+            color: #6b2c44;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+        }
+
+        .success-container {
+            background: #fff;
+            padding: 50px 40px;
+            border-radius: 25px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            text-align: center;
+            max-width: 500px;
+        }
+
+        h1 {
+            font-size: 36px;
+            color: #c94b7c;
+            margin-bottom: 20px;
+        }
+
+        p {
+            font-size: 18px;
+            color: #8a4b66;
+            margin-bottom: 30px;
+        }
+
+        .home-btn {
+            display: inline-block;
+            padding: 15px 30px;
+            border-radius: 30px;
+            background: linear-gradient(135deg, #c94b7c, #f08bb4);
+            color: white;
+            text-decoration: none;
+            font-size: 16px;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .home-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(201,75,124,0.4);
+        }
+
+        .flowers {
+            margin-top: 30px;
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .flowers img {
+            width: 100px;
+            height: 100px;
+            border-radius: 15px;
+            object-fit: cover;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+
+<div class="success-container">
+    <h1>Thank you 💐شكرا لك </h1>
+    <p>قد تم ارسال طلبك <br>! سنتصل بك قريبا</p>
+    
+    <a href="{% url 'create_order' %}" class="home-btn">ارسال طلب اخر</a>
+
+    <!-- Example mini gallery for visual touch -->
+    <div class="flowers">
+        <img src="{% static 'images/bq1.jpeg' %}" alt="Bouquet">
+        <img src="{% static 'images/bq2.jpeg' %}" alt="Bouquet">
+        <img src="{% static 'images/bq3.jpeg' %}" alt="Bouquet">
+    </div>
+</div>
+
+</body>
+</html>
