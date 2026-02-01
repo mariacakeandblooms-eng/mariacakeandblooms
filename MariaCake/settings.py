@@ -25,8 +25,10 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = 'django-insecure-$h#7^z5%4aem^pzkt4)+#m0h%%b=)ovct$mvvpehjin5=ln0&f'
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = False
-ALLOWED_HOSTS = ['mariacake.onrender.com']
+DEBUG = True
+ALLOWED_HOSTS = ['192.168.100.15', 'localhost', '127.0.0.1']
+
+
 
 
 
@@ -41,6 +43,7 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'OrdersApp',
+    'import_export',
 ]
 
 MIDDLEWARE = [

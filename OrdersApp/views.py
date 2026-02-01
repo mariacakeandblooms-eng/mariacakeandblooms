@@ -1,5 +1,6 @@
 from django.shortcuts import render, redirect
 from .models import Order
+from .constants import WILAYAS_CITIES
 
 def create_order(request):
     if request.method == "POST":
@@ -17,12 +18,15 @@ def create_order(request):
             family_name=request.POST['family_name'],
             phone_number=request.POST['phone_number'],
             email=request.POST.get('email', ''),
-            address=request.POST['address'],
+            wilaya=request.POST['wilaya'],
+            city=request.POST['city'],
             special_instructions=request.POST.get('special_instructions', '')
         )
         return redirect('order_success')
 
-    return render(request, 'order_form.html')
+    return render(request, 'order_form.html', {
+        'wilayas': WILAYAS_CITIES
+    })
 
 
 def order_success(request):

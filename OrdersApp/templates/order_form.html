@@ -2,273 +2,735 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>MariaCake Order</title>
-    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<title>MariaCake Order</title>
 
-    <style>
-        /* 🌸 Global Styles */
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&family=Cairo:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
-        body {
-            font-family: 'Poppins', sans-serif;
-            background: linear-gradient(135deg, #fff1f6, #fde2ea);
-            color: #6b2c44;
-            line-height: 1.6;
-        }
+<style>
+/* 🌸 Color Palette Variables – easy to customize */
+:root {
+    --primary-color: #d961a6;      /* main feminine pink/purple */
+    --secondary-color: #f9d5e5;    /* light blush */
+    --accent-color: #f5c1d1;       /* subtle rose accent */
+    --background-gradient-start: #fff8fb;
+    --background-gradient-end: #fde2ea;
+    --text-color: #6b2c44;
+    --input-bg: #fff7fa;
+    --shadow-color: rgba(217,97,166,0.25);
+}
 
-        a { text-decoration: none; color: inherit; }
+/* 🌸 Reset */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
 
-        h1, h2, h3 {
-            color: #c94b7c;
-        }
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, var(--background-gradient-start), var(--background-gradient-end));
+    color: var(--text-color);
+    overflow-x: hidden;
+}
 
-        /* 🌸 Header */
-        header {
-            text-align: center;
-            padding: 50px 20px 30px;
-        }
+/* 🌸 Header */
+header {
+    text-align: center;
+    padding: 60px 20px 40px;
+}
+header h1 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 58px;
+    color: var(--primary-color);
+}
+header p {
+    font-family: 'Cairo', sans-serif;
+    direction: rtl;
+    font-size: 16px;
+    opacity: 0.85;
+    margin-top: 8px;
+}
 
-        header h1 {
-            font-family: 'Great Vibes', cursive;
-            font-size: 48px;
-            margin-bottom: 10px;
-            color: #c94b7c;
-        }
+/* 🌸 Gallery */
+.gallery-container {
+    overflow: hidden;
+    padding: 30px 0;
+}
+.gallery {
+    display: flex;
+    gap: 25px;
+    animation: scroll 40s linear infinite;
+}
+.gallery img {
+    width: 280px;
+    height: 280px;
+    object-fit: cover;
+    border-radius: 30px;
+    box-shadow: 0 25px 60px var(--shadow-color);
+    transition: transform 0.6s ease, box-shadow 0.6s ease;
+}
+.gallery img:hover {
+    transform: scale(1.1) rotate(-1deg);
+    box-shadow: 0 30px 70px var(--shadow-color);
+}
+@keyframes scroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
 
-        header p {
-            font-size: 16px;
-            color: #8a4b66;
-        }
+/* 🌸 Collapsible Menu */
+.menu-container {
+    max-width: 900px;
+    margin: 50px auto;
+    padding: 40px 50px;
+    background: rgba(255,255,255,0.85);
+    backdrop-filter: blur(20px);
+    border-radius: 30px;
+    box-shadow: 0 30px 80px var(--shadow-color);
+    transition: all 0.5s ease;
+}
+.menu-container h2 {
+    font-size: 26px;
+    color: var(--primary-color);
+    margin-bottom: 20px;
+    cursor: pointer;
+}
+.menu-container h2 span.ar-text { margin-left: 8px; }
 
-        /* 🌸 Gallery */
-        .gallery-container {
-            overflow: hidden;
-            padding: 20px 0;
-        }
+.menu-items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    transition: max-height 0.5s ease;
+}
+.menu-item {
+    flex: 1 1 45%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    background: var(--input-bg);
+    border-radius: 18px;
+    box-shadow: 0 10px 30px var(--shadow-color);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+.menu-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px var(--shadow-color);
+}
 
-        .gallery {
-            display: flex;
-            gap: 20px;
-            animation: scroll 30s linear infinite;
-        }
+.item-name {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
 
-        .gallery img {
-            width: 280px;
-            height: 280px;
-            object-fit: cover;
-            border-radius: 20px;
-            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
-            transition: transform 0.3s ease;
-        }
+.fr-text { direction: ltr; font-weight:500; }
+.ar-text { direction: rtl; font-family:'Cairo',sans-serif; font-weight:500; text-align:right; }
 
-        .gallery img:hover {
-            transform: scale(1.05);
-        }
+.item-price {
+    font-weight: 600;
+    font-size: 16px;
+    color: var(--primary-color);
+}
 
-        @keyframes scroll {
-            0% { transform: translateX(0); }
-            100% { transform: translateX(-50%); }
-        }
+/* 🌸 Form Container */
+.form-container {
+    max-width: 920px;
+    margin: 60px auto;
+    padding: 55px 65px;
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(22px);
+    border-radius: 35px;
+    box-shadow: 0 35px 90px var(--shadow-color);
+    animation: fadeUp 1s ease;
+}
 
-        /* 🌸 Form Container */
-        .form-container {
-            max-width: 850px;
-            margin: 50px auto;
-            background: #fff;
-            padding: 40px 50px;
-            border-radius: 25px;
-            box-shadow: 0 25px 50px rgba(0,0,0,0.08);
-        }
+/* Titles */
+h3 {
+    margin-top: 35px;
+    font-size: 24px;
+    color: var(--primary-color);
+    position: relative;
+}
+h3::after {
+    content: "";
+    width: 65px;
+    height: 3px;
+    background: linear-gradient(to right, var(--primary-color), transparent);
+    position: absolute;
+    bottom: -8px;
+    left: 0;
+}
 
-        .form-container h3 {
-            margin-top: 30px;
-            font-size: 22px;
-            color: #c94b7c;
-            border-bottom: 2px solid #fde2ea;
-            display: inline-block;
-            padding-bottom: 5px;
-        }
+/* Labels & Inputs */
+label {
+    display: block;
+    margin-top: 22px;
+    font-weight: 500;
+}
+input, select, textarea {
+    width: 100%;
+    padding: 18px 20px;
+    margin-top: 8px;
+    border-radius: 20px;
+    border: 1px solid var(--accent-color);
+    background: var(--input-bg);
+    font-size: 15px;
+    transition: all 0.35s ease;
+}
+input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    background: #fff;
+    box-shadow: 0 0 0 5px rgba(217,97,166,0.12);
+    transform: translateY(-2px);
+}
+textarea {
+    resize: none;
+}
 
-        label {
-            display: block;
-            margin-top: 20px;
-            font-weight: 600;
-        }
+/* Arabic text style */
+.ar-text {
+    font-family: 'Cairo', sans-serif;
+    direction: rtl;
+    text-align: right;
+}
+input[lang="ar"], textarea[lang="ar"] {
+    direction: rtl;
+    text-align: right;
+    font-family: 'Cairo', sans-serif;
+}
 
-        input, select, textarea {
-            width: 100%;
-            padding: 14px 16px;
-            margin-top: 8px;
-            border-radius: 15px;
-            border: 1px solid #f1c6d6;
-            background: #fff7fa;
-            font-size: 15px;
-            transition: 0.3s ease;
-        }
+/* 🌸 Button */
+button {
+    margin-top: 45px;
+    width: 100%;
+    padding: 22px;
+    border: none;
+    border-radius: 45px;
+    background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+    color: #fff;
+    font-size: 20px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.4s ease;
+}
+button:hover {
+    transform: translateY(-4px) scale(1.02);
+    box-shadow: 0 20px 50px var(--shadow-color);
+}
+button:active {
+    transform: scale(0.98);
+}
 
-        input:focus, select:focus, textarea:focus {
-            outline: none;
-            border-color: #c94b7c;
-            background: #fff;
-        }
 
-        textarea {
-            resize: none;
-        }
+/* Animations */
+@keyframes fadeUp {
+    from {opacity:0;transform:translateY(30px);}
+    to {opacity:1;transform:none;}
+}
+@keyframes fadeDown {
+    from {opacity:0;transform:translateY(-30px);}
+    to {opacity:1;transform:none;}
+}
 
-        button {
-            margin-top: 35px;
-            width: 100%;
-            padding: 18px;
-            border: none;
-            border-radius: 35px;
-            background: linear-gradient(135deg, #c94b7c, #f08bb4);
-            color: white;
-            font-size: 20px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.3s ease;
-        }
+/* Responsive */
+@media(max-width:768px){
+    .form-container {padding:40px 25px;}
+    .menu-container {padding:30px 25px;}
+    header h1 {font-size:48px;}
+    .gallery img {width:220px;height:220px;}
+}
+@media(max-width:480px){
+    .gallery img {width:180px;height:180px;}
+    .menu-item {flex: 1 1 100%;}
+}
+/* 🌸 Secondary Arabic title */
+.ar-title {
+    font-family: 'Cairo', 'Scheherazade', serif;
+    font-size: 28px;
+    text-align: center;
+    color: #d961a6;
+    background: linear-gradient(135deg, #d961a6, #f5c1d1);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-weight: 600;
+    margin-top: 12px;
+    margin-bottom: 40px;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.1);
+    line-height: 1.4;
+}
+footer {
+  background-color: #fdf1f1; /* soft background */
+  color: #333;
+  padding: 20px;
+  text-align: center;
+  font-family: 'Arial', sans-serif;
+}
+.social-links {
+  margin: 10px 0;
+}
 
-        button:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 12px 25px rgba(201,75,124,0.4);
-        }
+.social-links a {
+  margin: 0 10px;
+  display: inline-block;
+  transition: transform 0.3s;
+}
 
-        /* 🌸 Footer */
-        footer {
-            text-align: center;
-            padding: 30px;
-            font-size: 14px;
-            color: #8a4b66;
-        }
+.social-links a:hover {
+  transform: scale(1.2);
+}
 
-        /* 🌸 Responsive */
-        @media (max-width: 900px) {
-            .gallery img { width: 220px; height: 220px; }
-        }
+.price-box {
+    margin-top: 40px;
+    padding: 30px;
+    background: linear-gradient(135deg, #fde2ea, #fff);
+    border-radius: 25px;
+    text-align: center;
+    box-shadow: 0 20px 50px rgba(217,97,166,0.25);
+}
+.price-box p {
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--primary-color);
+    margin-top: 10px;
+}
+.order-summary {
+    margin-top: 50px;
+    padding: 35px;
+    background: linear-gradient(135deg, #fff7fa, #fde2ea);
+    border-radius: 30px;
+    box-shadow: 0 25px 60px rgba(217,97,166,0.25);
+}
 
-        @media (max-width: 600px) {
-            .form-container { padding: 30px 20px; }
-            .gallery img { width: 180px; height: 180px; }
-        }
+.order-summary ul {
+    list-style: none;
+    margin-top: 20px;
+}
 
-    </style>
+.order-summary li {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px dashed rgba(217,97,166,0.3);
+    font-size: 15px;
+}
+
+.summary-total {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 25px;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--primary-color);
+}
+.feedback-box {
+    margin-top: 35px;
+    padding: 25px;
+    background: #fff;
+    border-radius: 22px;
+    box-shadow: 0 12px 35px rgba(0,0,0,0.08);
+}
+
+.stars span {
+    font-size: 30px;
+    cursor: pointer;
+    color: #ddd;
+    transition: 0.2s;
+}
+
+.stars span.active {
+    color: gold;
+}
+.trust-notes {
+    margin-top: 25px;
+    font-size: 14px;
+    color: #666;
+}
+
+.trust-notes p {
+    margin: 6px 0;
+}
+.whatsapp-float {
+    position: fixed;
+    bottom: 22px;
+    right: 22px;
+    width: 62px;
+    height: 62px;
+    background: black;
+
+    color: #fff;
+    border-radius: 50%;
+    text-align: center;
+    font-size: 28px;
+    box-shadow: 0 12px 30px rgba(217,97,166,0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    z-index: 999;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.whatsapp-float:hover {
+    transform: scale(1.08);
+    box-shadow: 0 18px 45px rgba(217,97,166,0.6);
+}
+
+.whatsapp-icon {
+    animation: pulse 2.2s infinite;
+}
+
+/* subtle pulse */
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.12); }
+    100% { transform: scale(1); }
+}
+.wa-tooltip {
+    position: absolute;
+    right: 75px;
+    background: #fff;
+    color: #d961a6;
+    padding: 8px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    white-space: nowrap;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+    opacity: 0;
+    transform: translateY(5px);
+    transition: 0.3s;
+}
+
+.whatsapp-float:hover .wa-tooltip {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+</style>
 </head>
+<a href="https://wa.me/213557328345"
+   class="whatsapp-float"
+   target="_blank"
+   aria-label="WhatsApp">
+
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 32 32"
+     width="30"
+     height="30"
+     fill="white">
+<path d="M16 .5C7.5.5.7 7.3.7 15.8c0 2.8.7 5.4 2.1 7.8L.5 31.5l8-2.2c2.3 1.2 4.8 1.8 7.4 1.8 8.5 0 15.3-6.8 15.3-15.3C31.3 7.3 24.5.5 16 .5zm0 27.8c-2.4 0-4.7-.6-6.8-1.9l-.5-.3-4.7 1.3 1.3-4.6-.3-.5c-1.3-2-2-4.3-2-6.6C3 8.9 9.2 2.7 16 2.7S29 8.9 29 15.8 22.8 28.3 16 28.3zm7.7-8.2c-.4-.2-2.4-1.2-2.8-1.3-.4-.2-.7-.2-1 .2-.3.4-1.2 1.3-1.4 1.6-.3.3-.5.3-.9.1-.4-.2-1.7-.6-3.2-2-1.2-1.1-2-2.4-2.2-2.8-.2-.4 0-.6.2-.8.2-.2.4-.5.6-.7.2-.2.3-.4.4-.6.1-.2.1-.4 0-.6-.1-.2-1-2.4-1.4-3.3-.4-.9-.7-.8-1-.8h-.9c-.3 0-.6.1-.9.4-.3.3-1.2 1.2-1.2 2.9 0 1.7 1.2 3.4 1.4 3.6.2.2 2.4 3.6 5.9 5.1.8.4 1.5.6 2 .8.8.2 1.6.2 2.2.1.7-.1 2.4-1 2.8-1.9.4-.9.4-1.7.3-1.9-.1-.2-.4-.3-.8-.5z"/>
+</svg>
+
+</a>
+
+
+
 <body>
 
 <header>
     <h1>Maria Cake & Blooms 🧁💐</h1>
-    <p>باقة كب كيك على شكل أزهار مصنوعة بحب</p>
+    <p class="ar-title">باقة كب كيك على شكل أزهار مصنوعة بحب</p>
 </header>
-{% load static %}
-<!-- 🌸 Auto Scrolling Gallery -->
+
+<!-- Gallery -->
 <div class="gallery-container">
-    <div class="gallery">
-        <img src="{% static 'images/bq1.jpeg' %}" alt="Bouquet 1">
-        <img src="{% static 'images/bq2.jpeg' %}" alt="Bouquet 2">
-        <img src="{% static 'images/bq3.jpeg' %}" alt="Bouquet 3">
-        <img src="{% static 'images/bq4.jpeg' %}" alt="Bouquet 4">
-        <img src="{% static 'images/bq5.jpeg' %}" alt="Bouquet 5">
-        <img src="{% static 'images/bq6.jpeg' %}" alt="Bouquet 6">
-        <!-- Duplicate for smooth loop -->
-        <img src="{% static 'images/bq1.jpeg' %}" alt="Bouquet 1">
-        <img src="{% static 'images/bq2.jpeg' %}" alt="Bouquet 2">
-    </div>
+<div class="gallery">
+<img src="{% static 'images/bq1.jpeg' %}">
+<img src="{% static 'images/bq10.jpeg' %}">
+<img src="{% static 'images/bq3.jpeg' %}">
+<img src="{% static 'images/bq7.jpeg' %}">
+<img src="{% static 'images/bq11.jpeg' %}">
+<img src="{% static 'images/bq8.jpeg' %}">
+<img src="{% static 'images/bq9.jpeg' %}">
+<img src="{% static 'images/bq5.jpeg' %}">
+<img src="{% static 'images/bq2.jpeg' %}">
+<img src="{% static 'images/bq4.jpeg' %}">
 </div>
 
+<!-- Form -->
 <div class="form-container">
-    <form method="post">
-        {% csrf_token %}
+<form method="post">
+{% csrf_token %}
 
-        <h3>Bouquet Details تفاصيل البوكيه</h3>
+<h3>Bouquet Details <span class="ar-text">تفاصيل البوكيه</span></h3>
 
-        <label>Number of cupcake flowers</label>
-        <input type="number" name="number_of_flowers" min="1" required>
+<label>Number of cupcake flowers</label>
+<input type="number" name="number_of_flowers" min="1" required>
 
-        <label>Flower type</label>
-        <select name="flower_type" required>
-            <option value="">Select</option>
-            <option>Rose الوردة</option>
-            <option>Tulip التوليب</option>
-            <option>Daisy الأقحوان البري</option>
-            <option>Peony الفوانيا</option>
-            <option>Sunflower دوار الشمس</option>
-            <option>Chrysanthemum الأقحوان</option>
-            <option>Mixed Flowers خليط من الأزهار</option>
-        </select>
+<label>Flower type</label>
+<select name="flower_type" required>
+<option value="">Select</option>
+<option>Rose <span class="ar-text">الوردة</span></option>
+<option>Tulip <span class="ar-text">التوليب</span></option>
+<option>Daisy <span class="ar-text">الأقحوان البري</span></option>
+<option>Peony <span class="ar-text">الفوانيا</span></option>
+<option>Sunflower <span class="ar-text">دوار الشمس</span></option>
+<option>Chrysanthemum <span class="ar-text">الأقحوان</span></option>
+<option>Mixed Flowers <span class="ar-text">خليط من الأزهار</span></option>
+</select>
 
-        <label>Flower color لون الأزهار</label>
-        <input type="color" name="flower_colors">
+<label>Flower color <span class="ar-text">لون الأزهار</span></label>
+<input type="color" name="flower_colors">
 
-        <label>Cupcake flavor</label>
-        <select name="cupcake_flavor" required>
-            <option>Vanilla فانيليا</option>
-            <option>Chocolate شوكولاطة</option>
-        </select>
+<label>Cupcake flavor</label>
+<select name="cupcake_flavor">
+<option>Vanilla <span class="ar-text">فانيليا</span></option>
+<option>Chocolate <span class="ar-text">شوكولاطة</span></option>
+</select>
 
-        <label>Cupcake filling</label>
-        <select name="cupcake_filling" required>
-            <option>White Chocolate شوكولاطة بيضاء</option>
-            <option>Black Chocolate شوكولاطة سوداء</option>
-            <option>Vanilla Cream كريمة الفانيليا</option>
-            <option>Fruity فواكه</option>
-            <option>Caramel كراميل</option>
-            <option>Nutty شوكولاطة + مكسرات</option>
-            <option>No Filling دون حشو</option>
-        </select>
+<label>Cupcake filling</label>
+<select name="cupcake_filling">
+    <option value="">-- Select filling --</option>
+    <option value="White Chocolate">White Chocolate <span class="ar-text">شوكولاطة بيضاء</span></option>
+    <option value="Black Chocolate">Black Chocolate <span class="ar-text">شوكولاطة سوداء</span></option>
+    <option value="Vanilla Cream">Vanilla Cream <span class="ar-text">كريمة الفانيليا</span></option>
+    <option value="Fruity">Fruity <span class="ar-text">فواكه</span></option>
+    <option value="Caramel">Caramel <span class="ar-text">كراميل</span></option>
+    <option value="Nutty">Nutty <span class="ar-text">شوكولاطة + مكسرات</span></option>
+    <option value="No Filling">No Filling <span class="ar-text">دون حشو</span></option>
+</select>
 
-        <label>Bouquet wrap color غلاف البوكيه</label>
-        <input type="color" name="bouquet_color">
 
-        <h3>Occasion</h3>
+<label>Bouquet wrap color <span class="ar-text">غلاف البوكيه</span></label>
+<input type="color" name="bouquet_color">
 
-        <label>Occasion المناسبة</label>
-        <select name="occasion" required>
-            <option>Birthday عيد ميلاد</option>
-            <option>Wedding عرس / خطوبة</option>
-            <option>Graduation تخرج</option>
-            <option>Other اخر</option>
-        </select>
+<h3>Occasion <span class="ar-text">المناسبة</span></h3>
 
-        <label>Event date تاريخ المناسبة</label>
-        <input type="date" name="event_date" required>
+<label>Occasion</label>
+<select name="occasion">
+<option>Birthday <span class="ar-text">عيد ميلاد</span></option>
+<option>Wedding <span class="ar-text">عرس / خطوبة</span></option>
+<option>Graduation <span class="ar-text">تخرج</span></option>
+<option>Other <span class="ar-text">اخر</span></option>
+</select>
 
-        <label>Message on card الرسالة في البطاقة</label>
-        <textarea name="card_message" rows="3"></textarea>
+<label>Event date <span class="ar-text">تاريخ المناسبة</span></label>
+<input type="date" name="event_date">
 
-        <h3>Your information معلوماتك</h3>
+<label>Message on card <span class="ar-text">الرسالة في البطاقة</span></label>
+<textarea name="card_message" lang="ar"></textarea>
 
-        <label>First name الاسم</label>
-        <input type="text" name="first_name" required>
+<h3>Your information <span class="ar-text">معلوماتك</span></h3>
 
-        <label>Family name اللقب</label>
-        <input type="text" name="family_name" required>
+<label>First name <span class="ar-text">الاسم</span></label>
+<input type="text" name="first_name" required>
 
-        <label>Phone number رقم الهاتف</label>
-        <input type="tel" name="phone_number" required>
+<label>Family name <span class="ar-text">اللقب</span></label>
+<input type="text" name="family_name" required>
 
-        <label>Email البريد الإلكتروني</label>
-        <input type="email" name="email">
+<label>Phone number <span class="ar-text">رقم الهاتف</span></label>
+<input type="tel" name="phone_number" required>
 
-        <label>Address العنوان</label>
-        <textarea name="address" rows="3" required></textarea>
+<label>Email <span class="ar-text">البريد الإلكتروني</span></label>
+<input type="email" name="email">
 
-        <label>Special instructions / allergies تعليمات خاصة / حساسية</label>
-        <textarea name="special_instructions" rows="3"></textarea>
+<label>Wilaya <span class="ar-text">الولاية</span></label>
+<select id="wilaya" name="wilaya" onchange="updateCities()">
+<option value="">Select Wilaya</option>
+{% for wilaya in wilayas.keys %}
+<option value="{{ wilaya }}">{{ wilaya }}</option>
+{% endfor %}
+</select>
 
-        <button type="submit">Place My Order 💖 ارسل طلبك</button>
-    </form>
+<label>City <span class="ar-text">المدينة</span></label>
+<select id="city" name="city">
+<option value="">Select City</option>
+</select>
+
+<label>Special instructions / allergies <span class="ar-text">تعليمات خاصة / حساسية</span></label>
+<textarea name="special_instructions" lang="ar"></textarea>
+<!-- 🌸 Price Calculator -->
+<div class="price-box">
+    <h3>Total Price <span class="ar-text">السعر الإجمالي</span></h3>
+    <p id="totalPrice">0 DA</p>
+</div>
+
+<!-- 🧾 Order Summary -->
+<div class="order-summary">
+    <h3>Order Summary <span class="ar-text">ملخص الطلب</span></h3>
+
+    <ul>
+        <li><strong>Bouquet size:</strong> <span id="sumFlowers">—</span></li>
+        <li><strong>Flower type:</strong> <span id="sumFlowerType">—</span></li>
+        <li><strong>Flower color:</strong> <span id="sumFlowerColor">—</span></li>
+        <li><strong>Cupcake flavor:</strong> <span id="sumFlavor">—</span></li>
+        <li><strong>Filling:</strong> <span id="sumFilling">—</span></li>
+        <li><strong>Event date:</strong> <span id="sumDate">—</span></li>
+    </ul>
+
+    <div class="summary-total">
+        <span>Total</span>
+        <span id="sumTotal">0 DA</span>
+    </div>
+</div>
+<!-- 💡 Trust Signals -->
+<!-- 💡 ملاحظات مهمة -->
+<div class="trust-notes">
+    <p>⏳ يتم إغلاق الطلبات قبل <strong>48 ساعة</strong> من موعد المناسبة</p>
+    <p>📦 جميع البوكيهات مصنوعة يدويًا — <strong>عدد محدود يوميًا</strong></p>
+    <p>❤️ كل بوكيه <strong>فريد</strong> ويُحضَّر خصيصًا لك</p>
+</div>
+
+
+<!-- ⭐ Rating & Comment -->
+<div class="feedback-box">
+    <label>Rate your experience</label>
+
+    <div class="stars" id="starRating">
+        <span data-value="1">★</span>
+        <span data-value="2">★</span>
+        <span data-value="3">★</span>
+        <span data-value="4">★</span>
+        <span data-value="5">★</span>
+    </div>
+
+    <input type="hidden" name="rating" id="ratingValue">
+
+    <textarea name="review_comment" maxlength="180"
+        placeholder="Short comment (optional)"></textarea>
+</div>
+
+<button type="submit">Place My Order 💖 <span class="ar-text">ارسل طلبك</span></button>
+
+</form>
 </div>
 
 <footer>
-    © Maria Cake & Blooms  – Made with love & sugar 💕
+  <div class="footer-content">
+    <p>© 2026 Maria Cake & Blooms – <span class="ar-text">مصنوع بحب و سكر 💕</span></p>
+    
+    <div class="social-links">
+      <a href="https://www.instagram.com/maria_cake_and_blooms" target="_blank">Instagram</a>
+      <a href="https://www.tiktok.com/@mariacakeandblooms" target="_blank">TikTok</a>
+    </div>
+  </div>
 </footer>
+
+
+
+<script>
+const wilayasCities={{ wilayas|safe }};
+
+function updateCities(){
+    const w=document.getElementById("wilaya").value;
+    const c=document.getElementById("city");
+    c.innerHTML='<option value="">Select City</option>';
+    if(w&&wilayasCities[w]){
+        wilayasCities[w].forEach(city=>{
+            let o=document.createElement("option");
+            o.value=city;o.textContent=city;
+            c.appendChild(o);
+        });
+    }
+}
+
+
+const bouquetPrices = {
+    7: 3000,
+    12: 4200,
+    19: 6400,
+    24: 8800,
+    30: 11000,
+    52: 17600
+};
+
+function calculatePrice() {
+    const flowersInput = document.querySelector('[name="number_of_flowers"]');
+    const fillingSelect = document.querySelector('[name="cupcake_filling"]');
+
+    const flowers = parseInt(flowersInput.value) || 0;
+    const filling = fillingSelect.value;
+
+    // Base bouquet price
+    let basePrice = bouquetPrices[flowers] || flowers * 400;
+
+    // Filling price per flower
+    let fillingExtraPerFlower = 0;
+
+    if (filling === "Nutty") {
+        fillingExtraPerFlower = 80;
+    } else if (filling !== "No Filling" && filling !== "") {
+        fillingExtraPerFlower = 40;
+    }
+
+    const totalPrice = basePrice + (flowers * fillingExtraPerFlower);
+
+    document.getElementById("totalPrice").innerText = totalPrice + " DA";
+}
+
+// Live update on change
+document.querySelectorAll(
+    '[name="number_of_flowers"], [name="cupcake_filling"]'
+).forEach(field => {
+    field.addEventListener("input", calculatePrice);
+    field.addEventListener("change", calculatePrice);
+});
+
+function getSelectedText(selectEl) {
+    if (!selectEl || selectEl.selectedIndex === -1) return "—";
+    return selectEl.options[selectEl.selectedIndex].text;
+}
+
+function updateSummary() {
+    const flowers = document.querySelector('[name="number_of_flowers"]').value || "—";
+    const flowerType = getSelectedText(document.querySelector('[name="flower_type"]'));
+    const flavor = getSelectedText(document.querySelector('[name="cupcake_flavor"]'));
+    const filling = getSelectedText(document.querySelector('[name="cupcake_filling"]'));
+    const date = document.querySelector('[name="event_date"]').value || "—";
+
+    document.getElementById("sumFlowers").innerText = flowers;
+    document.getElementById("sumFlowerType").innerText = flowerType;
+    document.getElementById("sumFlavor").innerText = flavor;
+    document.getElementById("sumFilling").innerText = filling;
+    document.getElementById("sumDate").innerText = date;
+
+    // Color preview
+    const colorInput = document.querySelector('[name="flower_colors"]');
+    const colorValue = colorInput.value || "—";
+    const colorSpan = document.getElementById("sumFlowerColor");
+    colorSpan.innerText = colorValue !== "—" ? colorValue : "—";
+    if (colorValue !== "—") {
+        colorSpan.style.color = colorValue;
+        colorSpan.style.fontWeight = "700";
+    }
+
+    // Total price (from calculator)
+    const total = document.getElementById("totalPrice")?.innerText || "0 DA";
+    document.getElementById("sumTotal").innerText = total;
+}
+
+// Update summary on any change
+document.querySelectorAll(
+    'input, select, textarea'
+).forEach(el => {
+    el.addEventListener("input", updateSummary);
+    el.addEventListener("change", updateSummary);
+});
+
+// Initial update
+updateSummary();
+
+const stars = document.querySelectorAll("#starRating span");
+const ratingInput = document.getElementById("ratingValue");
+
+stars.forEach(star => {
+    star.addEventListener("click", () => {
+        const value = star.dataset.value;
+        ratingInput.value = value;
+
+        stars.forEach(s =>
+            s.classList.toggle("active", s.dataset.value <= value)
+        );
+    });
+});
+</script>
+
 
 </body>
 </html>
